@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المكتبة الإسلامية</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial;background:#f4f7f5;color:#17231d}
+header{background:linear-gradient(135deg,#0e513a,#23805e);color:#fff;text-align:center;padding:50px 18px;border-radius:0 0 30px 30px}
+h1{font-size:36px;margin:0 0 10px}header p{font-size:18px}
+input{width:min(650px,95%);padding:15px;border:0;border-radius:12px;font-size:16px}
+main{max-width:1100px;margin:auto;padding:30px 18px}.cats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+button{font-family:inherit;border:1px solid #d7e2db;background:#fff;border-radius:12px;padding:12px 16px;cursor:pointer}
+button.active{background:#dff0e7;border-color:#75b894}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #dce5df;border-radius:18px;padding:20px}.icon{font-size:38px}
+.badge{display:inline-block;background:#e7f2ec;color:#176b4d;padding:4px 9px;border-radius:20px;font-size:12px}
+.card p{color:#68756d}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 المكتبة الإسلامية</h1>
+<p>اقرأ، ابحث، وتعلّم</p>
+<input id="q" placeholder="ابحث عن قسم...">
+</header>
+<main>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+</main>
+<script>
+const data=[
+["القرآن الكريم","🕋","قسم القرآن الكريم والمصادر المتعلقة به."],
+["الحديث","📜","قسم الحديث ومصطلحاته ومصادره."],
+["التفسير","📖","قسم كتب ومصادر التفسير."],
+["السيرة النبوية","🌙","قسم السيرة النبوية."],
+["الفقه","⚖️","قسم الفقه ومجالاته."],
+["العقيدة","🧭","قسم العقيدة والمراجع التعليمية."],
+["التاريخ الإسلامي","🏛️","قسم التاريخ الإسلامي."]
+];
+let selected="الكل";
+const cats=document.getElementById("cats"),grid=document.getElementById("grid"),q=document.getElementById("q");
+cats.innerHTML=["الكل",...data.map(x=>x[0])].map(x=>`<button class="${x==="الكل"?"active":""}" data-x="${x}">${x}</button>`).join("");
+function render(){
+let s=q.value.toLowerCase();
+let r=data.filter(x=>(selected==="الكل"||x[0]===selected)&&(!s||x.join(" ").toLowerCase().includes(s)));
+grid.innerHTML=r.map(x=>`<article class="card"><div class="icon">${x[1]}</div><h2>${x[0]}</h2><span class="badge">${x[0]}</span><p>${x[2]}</p></article>`).join("");
+}
+cats.onclick=e=>{if(e.target.tagName==="BUTTON"){document.querySelectorAll(".cats button").forEach(b=>b.classList.remove("active"));e.target.classList.add("active");selected=e.target.dataset.x;render()}};
+q.oninput=render;render();
+</script>
+</body>
+</html>
